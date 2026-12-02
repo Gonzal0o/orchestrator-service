@@ -1,0 +1,58 @@
+{
+  "info": {
+    "_postman_id": "62845e07-0ccc-49d4-a550-e6a413ea9317",
+    "name": "orchestrator-service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60692281",
+    "_collection_link": "https://go.postman.co/collection/60692281-62845e07-0ccc-49d4-a550-e6a413ea9317?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/health",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ejecutar flujo",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/executions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "executions"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
