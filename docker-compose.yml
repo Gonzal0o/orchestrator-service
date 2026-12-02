@@ -1,0 +1,25 @@
+services:
+  acquisition-service:
+    build: ../acquisition-service
+    env_file: ../acquisition-service/.env.docker
+    ports:
+      - "3001:3001"
+
+  prediction-service:
+    build: ../prediction-service
+    env_file: ../prediction-service/.env.docker
+    ports:
+      - "3002:3002"
+
+  orchestrator-service:
+    build: .
+    environment:
+      PORT: 8080
+      ACQUISITION_URL: http://acquisition-service:3001
+      PREDICTION_URL: http://prediction-service:3002
+      REQUEST_TIMEOUT_MS: 15000
+    ports:
+      - "8080:8080"
+    depends_on:
+      - acquisition-service
+      - prediction-service
