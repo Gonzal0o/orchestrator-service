@@ -23,3 +23,12 @@ services:
     depends_on:
       - acquisition-service
       - prediction-service
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: frontend
+    restart: unless-stopped
+    ports:
+      - "${PORT_FRONTEND}:80"

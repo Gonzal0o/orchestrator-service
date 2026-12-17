@@ -1,7 +1,11 @@
 const express = require("express");
+const cors = require("cors");
 const orchestratorRoutes = require("./routes/orchestrator.routes");
 
 const app = express();
+
+// Permitir peticiones desde el frontend (servido en otro origen, el puerto 80)
+app.use(cors());
 
 // Middleware para interpretar peticiones JSON
 app.use(express.json());
